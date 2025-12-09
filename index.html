@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Seni Çok Seviyorum ❤</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #0d1b2a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: "Arial", sans-serif;
+    }
+
+    .kutu {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 35px 60px;
+        border-radius: 25px;
+        text-align: center;
+        color: white;
+        font-size: 32px;
+        box-shadow: 0 0 25px rgba(255,255,255,0.2);
+        cursor: pointer;
+        transition: 0.4s;
+    }
+
+    .kutu:hover {
+        scale: 1.05;
+        box-shadow: 0 0 35px rgba(255, 200, 200, 0.6);
+    }
+
+    .altYazi {
+        margin-top: 10px;
+        font-size: 18px;
+        opacity: 0.75;
+    }
+
+    /* Kalp animasyonu */
+    .kalp {
+        position: fixed;
+        top: -20px;
+        color: #ff7b9c;
+        font-size: 30px;
+        animation: yagis linear forwards;
+        user-select: none;
+    }
+
+    @keyframes yagis {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Tıklanınca çıkan mesaj */
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: rgba(255, 255, 255, 0.2);
+        padding: 25px 40px;
+        border-radius: 20px;
+        color: white;
+        font-size: 30px;
+        backdrop-filter: blur(10px);
+        transition: 0.4s;
+        box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    }
+
+    .popup.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+</style>
+</head>
+
+<body onclick="kalpYagdir()">
+
+<div class="kutu" onclick="mesajGoster(event)">
+    <b>SENİ ÇOK SEVİYORUM GÜZEL GÖZLÜM ❤</b>
+    <div class="altYazi">Tıkla bana, kalpler yağsın ve sürpriz mesaj gelsin ✨</div>
+</div>
+
+<div id="popup" class="popup">GÜNAYDIIINN YAVRUUMMM 💛💛</div>
+
+<script>
+    function kalpYagdir() {
+        let kalp = document.createElement("div");
+        kalp.classList.add("kalp");
+        kalp.innerHTML = "💗";
+        kalp.style.left = Math.random() * 100 + "vw";
+        kalp.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(kalp);
+
+        setTimeout(() => kalp.remove(), 4000);
+    }
+
+    function mesajGoster(e) {
+        e.stopPropagation();
+        document.getElementById("popup").classList.add("show");
+
+        setTimeout(() => {
+            document.getElementById("popup").classList.remove("show");
+        }, 2500);
+    }
+
+    setInterval(kalpYagdir, 500);
+</script>
+
+</body>
+</html>
